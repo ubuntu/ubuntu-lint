@@ -593,12 +593,7 @@ def check_merge_missing_new_debian_changelog(context: Context):
         "to include Debian changelog since last merge"
     )
 
-    if changes_versions > expect:
-        pending_versions = _get_pending_versions(context)
-        if changes_versions - pending_versions != expect:
-            context.lint_fail(msg)
-
-    elif changes_versions != expect:
+    if changes_versions != expect and not (changes_versions > expect):
         context.lint_fail(msg)
 
 
