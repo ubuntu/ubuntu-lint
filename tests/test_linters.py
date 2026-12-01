@@ -1393,6 +1393,42 @@ def test_check_merge_missing_new_debian_changelog_with_pending(
         )
     )
 
+    # It should still pass if the oldest version is not a pending one.
+    # I.e. a follow-up to a merge.
+    expanded_changes = copy.deepcopy(basic_changes_merge)
+    expanded_changes["Changes"] = """
+ hello (2.12-1ubuntu1) resolute; urgency=medium
+ .
+   * Merge from Debian unstable (LP: #12345678)
+ .
+ hello (2.12-1) unstable; urgency=medium
+ .
+   * New upstream release
+ .
+ hello (2.11-2) unstable; urgency=medium
+ .
+   * Fix a bug
+ .
+ hello (2.11-1) unstable; urgency=medium
+ .
+   * New upstream release
+ .
+ hello (2.10-2ubuntu2) resolute; urgency=medium
+ .
+   * Fix a bug (LP: #12345679)
+ .
+ hello (2.10-2) unstable; urgency=medium
+ .
+   * Fix a bug
+ """
+    ubuntu_lint.check_merge_missing_new_debian_changelog(
+        ubuntu_lint.Context(
+            changes=expanded_changes,
+            debian_changelog=basic_changelog_merge,
+            launchpad_handle=mock_lp_handle,
+        )
+    )
+
 
 #
 # The tests below cover how Context finds debian/changelog in the source
